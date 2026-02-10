@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Special Memories</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --primary-pink:#ff80ab;
+ --dark-pink:#ff4081;
+ --soft-bg:#fce4ec;
+}
+
+body{
+ margin:0;
+ font-family:'Kanit',sans-serif;
+ background:var(--soft-bg);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:100vh;
+ overflow:hidden;
+ transition:1s;
+}
+
+.card{
+ background:white;
+ padding:2rem;
+ border-radius:25px;
+ box-shadow:0 10px 30px rgba(0,0,0,0.1);
+ text-align:center;
+ width:90%;
+ max-width:450px;
+ position:relative;
+ z-index:10;
+ animation:fadeIn 0.8s ease;
+ max-height: 80vh;
+ overflow-y: auto;
+ overflow-x: auto;
+}
+
+@keyframes fadeIn{
+ from{opacity:0;transform:scale(0.9);}
+ to{opacity:1;transform:scale(1);}
+}
+
+.hidden{display:none;}
+
+.memory-img{
+ width:100%;
+ height:250px;
+ object-fit:cover;
+ border-radius:15px;
+ margin-bottom:15px;
+ border:3px solid var(--soft-bg);
+}
+
+.nav-btns{display:flex;justify-content:space-between;margin-top:20px;}
+
+button{
+ background:var(--dark-pink);
+ color:white;
+ border:none;
+ padding:10px 20px;
+ border-radius:20px;
+ cursor:pointer;
+ font-family:'Kanit';
+ min-height:44px; /* ⭐ มาตรฐานปุ่มมือถือ */
+}
+
+
+input{
+ width:80%;
+ padding:12px;
+ margin:15px 0;
+ border:2px solid #f8bbd0;
+ border-radius:10px;
+ text-align:center;
+ font-size:16px; /* ⭐ กัน iPhone zoom */
+}
+
+.heart-bg{
+ position:fixed;
+ top:-10%;
+ font-size:20px;
+ animation:fall linear forwards;
+ z-index:1;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);}
+}
+video{
+  width:100%;
+  border-radius:20px;   /* ⭐ ทำให้มุมโค้ง */
+  box-shadow:0 10px 25px rgba(0,0,0,0.2); /* เงาสวย ๆ (แนะนำ) */
+}
+
+.envelope{
+  position:relative;
+  width:250px;
+  height:160px;
+  background:#ff8fb1;
+  margin:80px auto 30px auto;   
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  overflow:visible;
+  transition:0.5s;
+}
+
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff6fa5;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transform-origin:top;
+  transition:0.6s;
+  z-index:3;
+}
+
+.letter{
+  position:absolute;
+  z-index:2;
+  width:94%;
+  height:260px;            /* ⭐ ใหญ่ขึ้น */
+  background:white;
+  left:3%;
+  top:10px;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+  transform:translateY(120px) scale(0.7); /* ⭐ เริ่มซ่อนอยู่ในซอง */
+  opacity:0;
+  transition:0.7s;
+  overflow-y:auto;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+  z-index:0;              /* ⭐ ส่งฝาซองไปด้านหลัง */
+}
+
+.envelope.open .letter{
+  transform:translateY(-140px) scale(1);  /* ⭐ เด้งออกมาสูงขึ้นมาก */
+  opacity:1;
+}
+
+
+@keyframes shakeEnvelope{
+  0% { transform:rotate(0deg); }
+  25%{ transform:rotate(2deg); }
+  50%{ transform:rotate(-2deg); }
+  75%{ transform:rotate(2deg); }
+  100%{ transform:rotate(0deg); }
+}
+
+.envelope.shake{
+  animation:shakeEnvelope 0.4s ease;
+}
+
+.heart-wrapper{
+  position:relative;
+  width:260px;
+  height:230px;
+  margin:auto;
+  cursor:pointer;
+  animation:heartbeat 2s infinite;
+}
+
+.heart-wrapper::before,
+.heart-wrapper::after{
+  content:"";
+  position:absolute;
+  width:130px;
+  height:200px;
+  background:white;
+  border-radius:130px 130px 0 0;
+  top:0;
+}
+
+.heart-wrapper::before{
+  left:130px;
+  transform:rotate(-45deg);
+  transform-origin:0 100%;
+}
+
+.heart-wrapper::after{
+  left:0;
+  transform:rotate(45deg);
+  transform-origin:100% 100%;
+}
+
+.heart-photo{
+  position:absolute;
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  top:25px;
+  left:20px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+  z-index:2;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.05)}
+  50%{transform:scale(1)}
+  75%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+@media screen and (max-width:600px){
+
+ body{
+   padding:15px;
+   align-items:flex-start;
+ }
+
+ .card{
+   width:100%;
+   max-width:100%;
+   padding:22px 16px;
+   border-radius:22px;
+   margin-top:20px;
+ }
+
+ h2{font-size:22px;}
+ h3{font-size:18px;}
+ p{font-size:15px;}
+
+ button{
+   padding:12px 18px;
+   font-size:15px;
+ }
+
+ input{
+   width:100%;
+   font-size:16px;
+ }
+
+ /* รูปสไลด์ */
+ .memory-img{
+   height:200px;
+ }
+
+ /* หัวใจหน้าแรก */
+ .heart-wrapper{
+   width:200px;
+   height:180px;
+ }
+
+ .heart-wrapper::before,
+ .heart-wrapper::after{
+   width:100px;
+   height:160px;
+ }
+
+ .heart-wrapper::before{ left:100px; }
+
+ .heart-photo{
+   width:170px;
+   height:170px;
+   top:18px;
+   left:15px;
+ }
+
+ /* วิดีโอ */
+ video{
+   width:100%;
+   height:auto;
+ }
+
+ /* ซองจดหมาย */
+ .envelope{
+   width:200px;
+   height:130px;
+   margin:60px auto 20px auto;
+ }
+
+ .letter{
+   height:220px;
+   padding:16px;
+ }
+
+ .popupLove{
+   font-size:20px;
+   padding:22px 24px;
+ }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+ <source src="อันนี้.mp3" type="audio/mpeg">
+</audio>
+
+<!-- หน้าแรก -->
+<div id="step1" class="card">
+ <div class="heart-wrapper" onclick="goToLogin()">
+   <img src="1..jpg" class="heart-photo">
+</div>
+ <h2>🎉Happy Anniversary ✨</h2>
+ <p>มีอะไรจะบอก...กดที่รูปดูสิ</p>
+ <button onclick="goToLogin()">กดตรงนี้ก็ได้</button>
+</div>
+
+<!-- รหัส -->
+<div id="step2" class="card hidden">
+ <h2>🔒 ใส่รหัสผ่าน</h2>
+ <p>คำไบ้ "วันไรน๊า"</p>
+ <input type="password" id="passInput" placeholder="DDMMYY">
+ <br>
+ <button onclick="checkPass()">ปลดล็อค</button>
+ <p id="errorMsg" style="color:red;display:none;">รหัสไม่ถูกนะ</p>
+</div>
+
+<!-- สไลด์ -->
+<div id="step3" class="card hidden">
+ <img id="memImg" class="memory-img">
+ <h3 id="memTitle"></h3>
+ <p id="memDesc"></p>
+
+ <div class="nav-btns">
+  <button onclick="changeMemory(-1)">ย้อนกลับ</button>
+  <span id="pageNumber"></span>
+  <button onclick="changeMemory(1)">ถัดไป</button>
+ </div>
+</div>
+
+<!-- STEP 4 : VIDEO -->
+<div id="step4" class="card hidden">
+
+  <h2>Our Video 🎬</h2>
+
+  <video id="loveVideo" width="320" controls preload="auto">
+      <source src="วิดีโอ.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+  </video>
+  <button onclick="startVideo()">▶ กดเพื่อดูวิดีโอพร้อมเสียง</button>
+
+  <p>ขอบคุณนะที่มีเธอ </p>
+<button onclick="document.getElementById('bgMusic').play()">
+🎵 เพลงของเรา
+</button>
+
+<p id="loveCounter"></p>
+
+</div>
+
+
+
+<div id="finalPage" class="card hidden">
+
+  <h2>💌 A Letter For You</h2>
+
+  <div class="envelope" onclick="openLetter()">
+      <div class="flap"></div>
+      <div class="letter">
+    <h3>ถึงน้องจ้อบคนหล่อ 💖</h3>
+    <p id="letterText"></p>
+</div>
+  </div>
+
+  <p>คลิกที่ซองจดหมายสิ ✨</p>
+
+</div>
+
+<script>
+const MY_PASSWORD="061025";
+
+const memories=[
+ {img:"2.jpg",title:"หมูกะทะครั้งแรก",desc:"หมูกะทะแฟนเลี้ยงแซ่บมาก"},
+ {img:"3.jpg",title:"ครบรอบ 1 เดือน!",desc:"ลอยกระทงที่พิเศษ"},
+ {img:"4.jpg",title:"ขอพรให้แฟน",desc:"รักเราคนเดียวว!! "}
+];
+
+let currentMem=0;
+let autoSlide;
+
+const memImg=document.getElementById("memImg");
+const memTitle=document.getElementById("memTitle");
+const memDesc=document.getElementById("memDesc");
+const pageNumber=document.getElementById("pageNumber");
+
+function goToLogin(){
+ document.getElementById("step1").classList.add("hidden");
+ document.getElementById("step2").classList.remove("hidden");
+}
+
+function checkPass(){
+ if(document.getElementById("passInput").value===MY_PASSWORD){
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("step3").classList.remove("hidden");
+  document.body.style.background="#f8bbd0";
+  document.getElementById("bgMusic").play();
+  updateMemory();
+  startHearts();
+  startAutoSlide();   // ⭐ เริ่มสไลด์
+ }else{
+  document.getElementById("errorMsg").style.display="block";
+ }
+}
+
+function updateMemory(){
+ const m=memories[currentMem];
+ memImg.src=m.img;
+ memTitle.innerText=m.title;
+ memDesc.innerText=m.desc;
+ pageNumber.innerText=(currentMem+1)+" / "+memories.length;
+}
+
+function changeMemory(step){
+ currentMem+=step;
+ if(currentMem>=memories.length){
+   goToVideo();
+   return;
+ }
+ if(currentMem<0)currentMem=0;
+ updateMemory();
+}
+
+function startAutoSlide(){
+ autoSlide=setInterval(()=>{
+  if(currentMem < memories.length-1){
+   currentMem++;
+   updateMemory();
+  }else{
+   clearInterval(autoSlide);
+   goToVideo();   // ⭐ รูปหมด → ไปหน้า VIDEO
+  }
+ },4000);
+}
+
+function goToVideo(){
+ document.getElementById("step3").classList.add("hidden");
+ document.getElementById("step4").classList.remove("hidden");
+}
+
+
+function startHearts(){
+ setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart-bg";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+ },400);
+}
+
+function typeLetter(){
+  const text = `ขอบคุณที่อยู่ข้างกันมาตลอด
+ขอบคุณที่ทำให้ทุกวันพิเศษ
+อยู่ด้วยกันไปนาน ๆ จนแก่เลยน้า
+ขอให้ทุกวันเป็นวันที่พิเศษสำหรับแฟนน๊าา
+รักน้องจ้อบที่สุดดด....จุ๊ปๆ.... 💕`;
+
+  const letter = document.getElementById("letterText");
+  letter.innerHTML = "";
+  let i = 0;
+
+  const typing = setInterval(()=>{
+    letter.innerHTML += text.charAt(i);
+    i++;
+    if(i >= text.length) clearInterval(typing);
+  },40);
+}
+
+
+// เปิดซองจดหมาย
+function openLetter(){
+  const env = document.querySelector(".envelope");
+
+  // สั่นก่อนเปิด
+  env.classList.add("shake");
+
+  setTimeout(()=>{
+    env.classList.remove("shake");
+    env.classList.toggle("open");
+
+    // เริ่มพิมพ์ข้อความหลังเปิดซอง
+    setTimeout(typeLetter,600);
+
+  },400);
+}
+
+
+// ================= LOVE DAY COUNTER =================
+
+function loveDays(){
+  const start = new Date("2025-10-06");
+  const today = new Date();
+  const diff = today - start;
+  const days = Math.floor(diff / (1000*60*60*24));
+  document.getElementById("loveCounter").innerText =
+   "เราอยู่ด้วยกันมาแล้ว " + days + " วันแล้วน๊า 💕";
+}
+
+loveDays();
+function startVideo(){
+  const vid = document.getElementById("loveVideo");
+  vid.muted = false;
+  vid.play();
+
+  vid.onended = function(){
+    document.getElementById("step4").classList.add("hidden");
+    document.getElementById("finalPage").classList.remove("hidden");
+  };
+}
+
+
+</script>
+
+</body>
+</html>
+
+
